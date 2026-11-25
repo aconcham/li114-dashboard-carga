@@ -1,0 +1,27 @@
+[
+ {
+  "corte": "2026-11-25T09:35",
+  "archivos": 4205,
+  "items": 2628,
+  "porEquipo": {
+   "ECR": 424,
+   "Entrega formal": 485,
+   "GEOCONSULT": 56,
+   "Gestión": 77,
+   "HGI": 1,
+   "ICS": 31,
+   "PROYECTA GYC": 48,
+   "Sinohydro diseño": 157,
+   "Supervisión": 1304,
+   "VOC": 4,
+   "WTC": 41
+  },
+  "revision": {
+   "Sin flujo": 3770,
+   "En revisión": 173,
+   "Aceptado": 161,
+   "Rechazado": 76,
+   "Revisado": 25
+  }
+ }
+]

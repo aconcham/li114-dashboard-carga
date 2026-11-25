@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carga documental ACC · Carretera Otuzco – Usquil</title>
+  <meta name="description" content="Estado de la carga de información en ACC Docs por equipo, proveedor y KP — Carretera Otuzco – Usquil (Vía departamental LI-114), CUI N.º 2597478.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/icono-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="app.js?v=2" defer></script>
+</head>
+<body>
+  <div class="barra-fija" id="barraFija">
+  <header class="top">
+    <div class="logo logo-izq">
+      <img src="img/logo-anin.png" alt="ANIN · Autoridad Nacional de Infraestructura" class="logo-anin" width="191" height="56">
+    </div>
+    <div class="titulo">
+      <p class="proyecto">Carretera Otuzco – Usquil (Vía departamental LI-114)<span class="sep"> | </span><span class="cui">CUI N.º 2597478</span></p>
+      <h1>Carga documental ACC <span class="prototipo">prototipo</span></h1>
+      <p class="corte" id="corte">Cargando datos…</p>
+    </div>
+    <div class="acciones">
+      <div class="logo">
+        <img src="img/logo-powerchina-sinohydro.png" alt="POWERCHINA · Sinohydro" class="logo-sinohydro" width="160" height="56">
+      </div>
+      <button class="tema" id="btnTema" type="button" aria-label="Cambiar tema claro/oscuro">◐</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Páginas del dashboard">
+    <button role="tab" data-tab="resumen">1 · Resumen</button>
+    <button role="tab" data-tab="equipos">2 · Equipos, proveedores y KP</button>
+    <button role="tab" data-tab="revision">3 · Por revisar</button>
+    <button role="tab" data-tab="detalle">4 · Detalle</button>
+    <button role="tab" data-tab="calidad">5 · Calidad de datos</button>
+  </nav>
+
+  <section class="filtros" aria-label="Filtros (aplican a todas las páginas)">
+    <label>Zona CDE <select id="fZona"></select></label>
+    <label>Tipo de equipo <select id="fTipo"></select></label>
+    <label>Equipo <select id="fEquipo"></select></label>
+    <label>Tramo <select id="fTramo"></select></label>
+    <label>Capítulo <select id="fCap"></select></label>
+    <label class="check"><span><input type="checkbox" id="fSup"> Incluir la carpeta propia de la Supervisión</span></label>
+    <button type="button" id="btnLimpiar" class="link">Limpiar filtros</button>
+  </section>
+  </div>
+
+  <main>
+    <!-- 1 Resumen -->
+    <section class="pagina" id="p-resumen" hidden>
+      <div class="tiles" id="tilesResumen"></div>
+      <article class="card">
+        <h2>Ítems cargados o actualizados por semana, por tipo de equipo</h2>
+        <p class="nota">Semana de la <b>última versión</b> de cada ítem (el informe de ACC no trae el historial de versiones anteriores). Un ítem es un archivo; una geodatabase o una serie de más de 20 imágenes en la misma carpeta cuenta como uno.</p>
+        <div class="chart"><canvas id="chSemanal"></canvas></div>
+        <details class="tabla-alt"><summary>Ver como tabla</summary><div id="tablaSemanal" class="scroll"></div></details>
+      </article>
+      <article class="card">
+        <h2>Avance entre cortes</h2>
+        <p class="nota">Una fila por exportación procesada. No depende de los filtros.</p>
+        <div id="historial"></div>
+      </article>
+    </section>
+
+    <!-- 2 Equipos -->
+    <section class="pagina" id="p-equipos" hidden>
+      <div class="tiles" id="tilesEquipos"></div>
+      <article class="card">
+        <h2>Carga en 01_WIP por equipo</h2>
+        <p class="nota">Cada proveedor carga su data cruda en su carpeta de 01_WIP (estructura R02). <b>KP Sinohydro</b> es quien recibe y procesa esa información; <b>KP Supervisión</b> es quien la revisa (Matriz de Comunicaciones; el emparejamiento por especialidad es inferido). <b>Cargó</b> dice si subió el propio equipo o Sinohydro en su nombre. Clic en una fila para ver sus archivos.</p>
+        <div id="tablaEquipos" class="scroll"></div>
+      </article>
+      <article class="card">
+        <h2>Carga de Sinohydro diseño por capítulo</h2>
+        <p class="nota">Archivos de 01_WIP/00_SINOHYDRO_DISENO por capítulo, con el KP responsable. Un KP sin carga propia puede tener su información subida por Sayoko Roman o Claudia Acaro.</p>
+        <div id="tablaCapitulos" class="scroll"></div>
+      </article>
+    </section>
+
+    <!-- 3 Por revisar -->
+    <section class="pagina" id="p-revision" hidden>
+      <div class="tiles estados" id="tilesRevision"></div>
+      <article class="card">
+        <h2>Estado de revisión por tramo y entrega</h2>
+        <p class="nota">Entregas formales en 02_COM y 03_PUB (sin la carpeta propia de la Supervisión). El estado es el del flujo de revisión de ACC.</p>
+        <div class="chart"><canvas id="chEntregas"></canvas></div>
+      </article>
+      <article class="card">
+        <h2>Qué le toca revisar a cada KP de la Supervisión</h2>
+        <p class="nota">Entregas formales por capítulo. <b>En revisión</b> = esperando al revisor. <b>Sin flujo</b> = archivos que nunca entraron a un flujo de revisión de ACC. Clic en una fila para ver la lista.</p>
+        <div id="tablaRevision" class="scroll"></div>
+      </article>
+    </section>
+
+    <!-- 4 Detalle -->
+    <section class="pagina" id="p-detalle" hidden>
+      <article class="card">
+        <div class="barra-detalle">
+          <label class="buscar">Buscar (nombre, ruta, código, autor) <input type="search" id="buscar" placeholder="p. ej. TOP, Daniel Cachy, ENTREGA 2…"></label>
+          <label>Estado de revisión <select id="fRev"></select></label>
+          <label>Cargado por <select id="fAutor"></select></label>
+          <label>Desde <input type="date" id="fDesde"></label>
+          <button type="button" class="boton" id="btnCsv">Descargar CSV</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="tablaDetalle" class="scroll"></div>
+        <div class="paginador" id="paginador"></div>
+      </article>
+    </section>
+
+    <!-- 5 Calidad -->
+    <section class="pagina" id="p-calidad" hidden>
+      <div class="tiles" id="tilesCalidad"></div>
+      <div class="grid g-2">
+        <article class="card">
+          <h2>Atributos ANIN llenos, por zona</h2>
+          <p class="nota">Archivos con el atributo personalizado <b>Originador</b> lleno en ACC.</p>
+          <div id="tablaAtributos"></div>
+        </article>
+        <article class="card">
+          <h2>Valores de Originador</h2>
+          <p class="nota">Cada empresa tiene un solo código de originador (lo asigna ANIN, DOCPG002 §5.3.2). SHDY1 y SYHD1 parecen errores de tipeo de SHYD1.</p>
+          <div id="tablaOriginador"></div>
+        </article>
+      </div>
+      <article class="card">
+        <h2>Quién carga, por empresa registrada en ACC</h2>
+        <p class="nota">Empresa del usuario en el resumen de miembros de ACC. Los usuarios de «SC - OTUZCO» se asignaron a su empresa real con el Listado de empresas (R00); los que quedan sin diferenciar esperan que OGP ANIN cree las empresas.</p>
+        <div id="tablaUsuarios" class="scroll"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p class="nombre-oficial">Proyecto: «Mejoramiento y ampliación del servicio de transitabilidad vial interurbana en la vía departamental LI-114: tramo Otuzco – Usquil». CUI N.º 2597478 · Código de proyecto ANIN 600015.</p>
+    <p>Fuente: «Informe de registro de archivos» de ACC Docs, carpeta 03_ETAPA 3 (<span id="archivo"></span>). Datos de trabajo (insumo), no documento contractual. Prototipo · Coordinación BIM-GIS · Sinohydro.</p>
+  </footer>
+
+  <div class="tooltip" id="tt" role="tooltip" hidden></div>
+</body>
+</html>

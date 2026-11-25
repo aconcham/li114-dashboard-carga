@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Scripts con correos de la Matriz de Comunicaciones: no se publican
+herramientas/
