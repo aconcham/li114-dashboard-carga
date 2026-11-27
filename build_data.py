@@ -85,6 +85,7 @@ RAZON_SOCIAL = {
 EMPRESA_USUARIO = {
     "Sergio Bobadilla": "PROYECTA GYC", "coordinador bimdos": "PROYECTA GYC", "Percy Silva": "PROYECTA GYC",
     "Ricardo Muñoz Urteaga": "PROYECTA GYC", "Jeann Fernandez": "PROYECTA GYC", "Joselyn Cruz Castilla": "PROYECTA GYC",
+    "Giovanna Rivera": "Supervisión",  # KP8 Giovanna Bejarano Rivera (Matriz de Comunicaciones); inferido
     "Daniel Cachy": "ECR", "Daniel Inventario Vial": "ECR", "Jenny Aida CGarcía Sinti": "ICS", "Jan Pacheco": "CPE",
 }
 EMPRESA_ACC = {"ANIN": "ANIN", "S - OTUZCO": "Supervisión", "C - SINOHYDRO CORPORATION LIMITED": "Sinohydro",
